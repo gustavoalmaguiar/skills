@@ -1,0 +1,1 @@
+{"name":"gustavo-ui-check","private":true,"description":"Measures a finished screen against SKILL.md","dependencies":{"axe-core":"^4","puppeteer-core":"^26.3.0"}}
