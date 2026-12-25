@@ -18,7 +18,7 @@ The test for every screen: **the eye rests, and nobody has to guess.** Calm come
 
 Every number further down is one of these ideas applied to an ordinary list, with 14px text, read at a desk. On any other screen keep the idea and work out the number again. When a rule makes a screen worse, break the rule and say so.
 
-**1. A shape needs room, balance and contrast.** A shape is anything with an edge: a button, a pill, a picture, a mark on a map, a background that appears on hover, and also what the browser draws by itself, such as the arrow in a dropdown or a date field.
+**1. A shape needs room, balance and contrast.** A shape is anything with an edge: a button, a pill, a picture, a mark on a map, a background that appears on hover. That includes what the browser or the computer would draw by itself (see Choosing).
 - *Inside:* its content has room to the edge, equal on opposite sides. Bigger text needs more room.
 - *Outside:* things belong together inside one shape (the cells of a grid, the parts of a switch), or stand clearly apart. Nearly touching reads as a mistake.
 - *Aligned:* what is seen lines up, not the invisible room around it: edges above each other match exactly, and all text in one row stands on one line. Almost is worse than clearly different.
@@ -37,6 +37,7 @@ Every number further down is one of these ideas applied to an ordinary list, wit
 - *It happened by itself:* the value is replaced in place, without motion. New things arrive where nobody is looking or pressing: at the end, or behind a "3 new" button. Content that grows while being read never moves the page. Only what needs this person announces itself, once.
 
 **5. What you see is true.** Size, position, color and words say the same thing, in every state. A drawn length matches its number, a label says what will happen, nothing shows a value that doesn't exist, and what looks pressable is.
+- *Attached:* a label speaks only about the thing it sits on. A state says how that thing itself is. Trouble with something that belongs to it is a second, quieter line, or people read it as the state.
 - *Everywhere:* a fact has one source, so a change shows in every place that tells it, and what rests on it changes too: an approval falls when the approved thing changes, a new customer brings their own address, and an open page says so when someone else changed what it shows. The same thing has the same word, the same look and the same rules on every screen.
 
 **6. It answers the hand.** The screen should feel as good to use as it looks.
@@ -47,7 +48,7 @@ Every number further down is one of these ideas applied to an ordinary list, wit
 - *One press, one thing.* The second half of a double tap neither cancels the first nor lands on what appeared underneath. A shortcut saves, it never answers for them. A default is only for what does no harm: money, approval and deletion are always chosen.
 - Nothing moves under a finger about to press. Re-sorting waits.
 - Every step can be undone, and one gesture is one step. Undo takes back this person's own last step in this place, nothing else, and says so when it can't. Ask first only when it can't.
-- What people need next is always within reach: visible, not cut off and not pushed off the screen.
+- What people need next is always within reach: visible, not cut off and not pushed off the screen. What grows (a conversation, a log, a long list) scrolls by itself, and the place to act and to know where they are stays put.
 
 **7. It holds, whatever comes.** Sample data is tidy and real life isn't. For every list, name, number and message, decide before drawing: none, one, as many as this business could ever have, and far too long.
 - Say what scrolls, wraps, folds or gets cut. Nothing just squeezes: when a part gets too narrow to read, it changes form. Columns become rows, a long list becomes a picker or a search, and a search forgives accents, order and half words.
@@ -178,12 +179,22 @@ Is the value visible, with room to edit it there?
 └── No  → a side panel (bottom sheet on a phone). Also for several lines of text, and fields that depend on each other
 ```
 
+- Whatever opens at the side can be expanded to the full page and back, and remembers which one they prefer. Expanded, it uses the room: facts move into a second column, text keeps a readable width.
 - An editable value shows the hover fill, with no pencil. Touch has no hover, so there it keeps the fill, or the row gets one edit button.
 - Enter or clicking away saves, Escape brings back the old value (a longer text stays as a draft), and focus returns to the value. If saving fails, the old value comes back and it says so there. Nothing around it moves, and sorting waits until the person has left the row.
 - Adding follows the same tree: a new row if a name is enough to start, a panel if it isn't.
 - Actions for one row show on hover and focus, and on touch always. They take the place of something secondary, never of the name. A hidden button is only a shortcut: the action is also in a visible place.
 - What shows a state is always visible, such as a "done" checkbox. What is only a tool, such as a checkbox for picking several, appears when needed. An action a row urgently needs is always visible.
 - Every value and action is a real button with a label such as "Change owner, Rita Lopes", so it works by keyboard.
+
+## Choosing
+
+Nothing the computer draws by itself: it looks foreign, and different on every machine. No native select, date field, number arrows, file button or `title` tooltip.
+
+- A choice from a list is a combobox: a button that shows the value and opens our own menu, with a check on the chosen one. A list that can grow (people, projects, places) has a search field on top, also while it's short. A small fixed set (low, medium, high) has none, but typing still jumps to the match.
+- Two to four short options that fit side by side are shown at once instead.
+- A date opens our own calendar, and can be typed. On a phone all of these are a sheet from below.
+- Keep a real field underneath, so forms, keyboard and screen readers work.
 
 ## Loading
 
