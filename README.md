@@ -4,7 +4,7 @@ My own skills for Claude Code.
 
 | Skill | What it does |
 | --- | --- |
-| [gustavo-ui](gustavo-ui/SKILL.md) | My taste for web apps and tools, the order to work in, and a script that measures the finished screen |
+| [gustavo-ui](gustavo-ui/SKILL.md) | My taste for web apps and tools, the order to work in, how an approved mockup becomes a real app, and a script that measures the finished screen |
 
 ## Install
 

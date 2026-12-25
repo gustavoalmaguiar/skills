@@ -37,7 +37,7 @@ Every number further down is one of these ideas applied to an ordinary list, wit
 - *It happened by itself:* the value is replaced in place, without motion. New things arrive where nobody is looking or pressing: at the end, or behind a "3 new" button. Content that grows while being read never moves the page. Only what needs this person announces itself, once.
 
 **5. What you see is true.** Size, position, color and words say the same thing, in every state. A drawn length matches its number, a label says what will happen, nothing shows a value that doesn't exist, and what looks pressable is.
-- *Attached:* a label speaks only about the thing it sits on. A state says how that thing itself is. Trouble with something that belongs to it is a second, quieter line, or people read it as the state.
+- *Attached:* a label speaks only about the thing it sits on. A state says how that thing itself is. Trouble with something that belongs to it is a second, quieter line, or people read it as the state. A new state never hides an old problem: paused, and three orders still missing.
 - *Everywhere:* a fact has one source, so a change shows in every place that tells it, and what rests on it changes too: an approval falls when the approved thing changes, a new customer brings their own address, and an open page says so when someone else changed what it shows. The same thing has the same word, the same look and the same rules on every screen.
 
 **6. It answers the hand.** The screen should feel as good to use as it looks.
@@ -45,17 +45,17 @@ Every number further down is one of these ideas applied to an ordinary list, wit
 - Targets fit the hand and the distance: 32px or more with a mouse, 44px for a finger, larger for gloves or a wall screen. The area can be larger than the drawing, or the view can zoom.
 - Text that must be read from afar grows with the distance: 14px × distance ÷ 55cm, so about 50px at two metres. If that doesn't fit, only what must be read from there gets that size, and the rest waits for a step closer.
 - *What people put in is theirs.* Their text, choices, selection, place and focus outlive whatever happens next, whoever caused it: a stray key or tap, an undo, a search, a redraw, new data, the Back button, a reload. Only what they throw away on purpose is gone. A mockup keeps it in `localStorage`. After every change, ask: where is their focus now, and is it on what they need next?
-- *One press, one thing.* The second half of a double tap neither cancels the first nor lands on what appeared underneath. A shortcut saves, it never answers for them. A default is only for what does no harm: money, approval and deletion are always chosen.
+- *One press, one thing.* The second half of a double tap neither cancels the first nor lands on what appeared underneath. A shortcut saves, it never answers for them. A default is only for what does no harm: money, approval and deletion are always chosen (a suggested amount is fine when the button names it).
 - Nothing moves under a finger about to press. Re-sorting waits.
 - Every step can be undone, and one gesture is one step. Undo takes back this person's own last step in this place, nothing else, and says so when it can't. Ask first only when it can't.
 - What people need next is always within reach: visible, not cut off and not pushed off the screen. What grows (a conversation, a log, a long list) scrolls by itself, and the place to act and to know where they are stays put.
 
 **7. It holds, whatever comes.** Sample data is tidy and real life isn't. For every list, name, number and message, decide before drawing: none, one, as many as this business could ever have, and far too long.
-- Say what scrolls, wraps, folds or gets cut. Nothing just squeezes: when a part gets too narrow to read, it changes form. Columns become rows, a long list becomes a picker or a search, and a search forgives accents, order and half words.
+- Say what scrolls, wraps, folds ("Show 12 more") or gets cut. Nothing just squeezes: when a part gets too narrow to read, it changes form. Columns become rows, a long list becomes a picker or a search, and a search forgives accents, order and half words.
 - Nothing yet is a normal state: one sentence, and the next step. "None at all" and "none match" are different sentences.
 - Look one step past the goal: the last one is done, the limit is passed, the only person is gone. What do they see, and what can they do now?
 
-When space runs short, drop decoration first, then detail, then secondary words. Never the name, and never what someone must act on. **A phone gets its own order, not the desktop in a stack:** what people came for is on the first screen, and the controls around it fold into one row.
+When space runs short, drop decoration first, then detail, then secondary words. Never the name, and never what someone must act on. What people came for starts on the first screen of a 14-inch laptop (1512×860). **A phone gets its own order, not the desktop in a stack:** what people came for is on the first screen, and the controls around it fold into one row.
 
 ## Work in this order
 
@@ -64,6 +64,7 @@ When space runs short, drop decoration first, then detail, then secondary words.
 3. **Undecided?** If two layouts would both work, load `emil-prototype` and let the user choose. Gustavo decides by seeing, not by reading a description. If you can't ask, pick the calmer one and say so.
    - **Several screens?** Build what they share first (colors, controls, rows, people, menus, panels), then the screens from it. What two screens solve in two ways moves into the shared part.
    - **An existing product?** List every fact, link and action first, and check the list at the end: rearrange freely, lose nothing, invent nothing. Its brand (logo, main color, words) stays, and this file shapes the rest.
+   - **An approved mockup to build for real?** Read [handoff.md](handoff.md) first.
 4. **Build** with the rules below. For depth, load one skill at a time, starting with the riskiest part of this screen:
 
    | Building | Load |
@@ -83,7 +84,7 @@ When space runs short, drop decoration first, then detail, then secondary words.
    - A project's own values go in with `--rules rules.json`. Never bend the project to this file.
 6. **Use it.** Do the main task from start to end yourself in headless Chrome, once with the mouse and once with only the keyboard, and make one mistake on the way. Then make it hard: fill the screen with none, one, hundreds and very long names (`emil-break-ui`), and click fast through whatever opens and closes (`emil-interrupt-ui`). Last, try to lose something: with half a sentence typed and something selected, press Escape, tap outside, press everything twice, go back, reload. A script can't tell whether the job can be done.
 7. **Look, state by state.** Open the pictures the script lists, `hover-states.png` included, and hold each one against the seven ideas. Photograph what it can't reach: something held, half typed, halfway through a movement. Passing is the floor. Never call a screen finished without having seen it in more than one state.
-8. **Polish.** Go through the checklist in `emil-ui-polish`, then load `emil-ui-review` last and fix what it blocks on.
+8. **Polish.** Go through the checklist in `emil-ui-polish`, then load `emil-ui-review` last and fix what it blocks on. Remove the code and styles that a change left without use.
 9. **Explain** choices in plain words, with the design term in brackets. Gustavo is learning the vocabulary.
 
 ## States
@@ -130,7 +131,7 @@ If the project has a brand color, it replaces the main action color.
 | Inactive | `#b9b9c0` / `#232327` | `#4b4f55` / `#eceef0` |
 
 - One color means one thing across the whole app. Define these once as tokens. Other scales (health, priority) map onto them by urgency. Never pick a status color inside a component.
-- A solid color is an action, a tint is a status. The solid button appears once in what is visible at one time, so an action that repeats in every row is neutral. Danger is the only solid status, and only where they can act on it: in a list it's a tint.
+- A solid color is an action, a tint is a status. The solid button appears once in what is visible at one time, so an action that repeats in every row is neutral. Danger is the only solid status, and only at the moment it counts: a warning they must not miss, or the last press before something is gone. In a list it's a tint, and a delete button that can be undone is plain text.
 - If the brand color looks like one of these, the brand keeps it for the action, and that status goes neutral.
 - If the product has a mood, it goes into one accent that replaces the action color and may also fill progress and data. The rest stays neutral, categories and labels too.
 - Every pair above passes 4.5:1. Measure any new or changed pair in both themes, and 3:1 for shapes that carry meaning.
@@ -145,6 +146,7 @@ If the project has a brand color, it replaces the main action color.
 - Corners are 10px, less on small shapes. A corner inside another is the outer radius minus the padding.
 - Raised things (menus, panels, cards, neutral buttons) use a soft layered shadow, never a solid border. On black a shadow can't be seen, so there they get the next lighter surface plus a ring of `rgb(255 255 255 / 0.08)`.
 - A line appears only where two things would otherwise be confused: between rows, and around form fields.
+- Nothing is there only to decorate: no glow, no gradient, no colored bar at the side, no small capitals as a heading, no icon in a colored tile.
 
 ## People
 
@@ -152,12 +154,22 @@ If the project has a brand color, it replaces the main action color.
 - About 28px in lists, 36px beside messages, 40px or more on their own page. Fix the size on the wrapper, with `object-fit: cover` and `flex-shrink: 0`.
 - Without a picture, show initials in the same circle, in neutral gray. Never a status color. Customers and patients count as people too. Initials smaller than 10px can't be read: use the name.
 - The picture is alone only in a tight stack of people, with the names in a tooltip.
+- Companies, apps and services get their logo the same way, if the project has it.
 
 ## Type
 
-- One typeface for the whole app. Keep the project's own. With none, use Inter, with `system-ui` as fallback: it stays clear at small sizes and looks the same on every computer. **The file must come with the page.** It's in this skill's `assets` folder: copy it into a project, or run `node <this skill>/scripts/add-font.cjs page.html` for a single HTML file.
+- One typeface for the whole app. Keep the project's own. With none, use Inter, with `system-ui` as fallback: it stays clear at small sizes and looks the same on every computer. **The file must come with the page.** Copy it from this skill's `assets` folder, or run `node <this skill>/scripts/add-font.cjs page.html` for a single file.
 - Page titles are 22px semibold: 32px shouts, 16px disappears. Nothing in the tool itself goes above 28px, and that only for a key number. Content has its own scale.
 - Numbers use `tabular-nums`, so columns line up, and are written the way the reader's country does (€12,480.00).
+
+## Words
+
+Words cost attention like color does. Two kinds look alike, and only one earns its place: words that **describe the screen** go, words that **help someone decide** stay.
+
+- *Goes:* a sentence that explains what is already visible, a subtitle that repeats the title, a second label on a field, a count, time or share nobody decides anything with, a label for what is normal, a section that doesn't apply.
+- *Stays, in one short line right beside the control, before they press:* what went wrong and why, what a choice changes for them, and what happens to their money, their data and other people when they stop, leave out or remove something, and until when they can take it back. Never only in a tooltip: touch has none, and nobody looks there for a warning. The rarer the visit and the bigger the consequence, the more of these.
+- The customer's words, never those of the code or the company. Titles and buttons name the thing itself: "Create ticket", not "Submit"; "Fix 3 orders", not "Fix"; "Backups", not "Your data is safe".
+- Different facts get different places. In one quiet line, at most two, with one `·` between them.
 
 ## Icon or words?
 
@@ -179,6 +191,9 @@ Is the value visible, with room to edit it there?
 └── No  → a side panel (bottom sheet on a phone). Also for several lines of text, and fields that depend on each other
 ```
 
+- The address says where they are: page, tab, filter, what's open. A reload, the Back button and a copied link bring back exactly that.
+- A control sits next to what it changes, and the whole row is the target, not only its name.
+- Never a dialog on top of a dialog: go on inside the same one.
 - Whatever opens at the side can be expanded to the full page and back, and remembers which one they prefer. Expanded, it uses the room: facts move into a second column, text keeps a readable width.
 - An editable value shows the hover fill, with no pencil. Touch has no hover, so there it keeps the fill, or the row gets one edit button.
 - Enter or clicking away saves, Escape brings back the old value (a longer text stays as a draft), and focus returns to the value. If saving fails, the old value comes back and it says so there. Nothing around it moves, and sorting waits until the person has left the row.
@@ -192,7 +207,7 @@ Is the value visible, with room to edit it there?
 Nothing the computer draws by itself: it looks foreign, and different on every machine. No native select, date field, number arrows, file button or `title` tooltip.
 
 - A choice from a list is a combobox: a button that shows the value and opens our own menu, with a check on the chosen one. A list that can grow (people, projects, places) has a search field on top, also while it's short. A small fixed set (low, medium, high) has none, but typing still jumps to the match.
-- Two to four short options that fit side by side are shown at once instead.
+- Two to four short options that fit side by side are shown at once.
 - A date opens our own calendar, and can be typed. On a phone all of these are a sheet from below.
 - Keep a real field underneath, so forms, keyboard and screen readers work.
 
@@ -219,16 +234,6 @@ Reward                    → up to 1 second, once, and never in the way of the 
 - Curves: menus `cubic-bezier(.19,1,.22,1)`, panels `cubic-bezier(.32,.72,0,1)`. Motion feels smooth, never showy.
 - Move things with `transform` and `opacity`, never size or position. An edge being dragged and the shapes of a chart are the exceptions. A hover may also fade color and shadow.
 - While the theme switches, every transition is off. With `prefers-reduced-motion`, keep the fade and drop the movement.
-
-## From an approved mockup to the real app
-
-The mockup is the reference, for what you see and for how it behaves, also where it differs from the numbers in this file: the user approved it. Its code is not a reference: build the way this project builds things. Where the mockup contradicts itself or has a plain mistake, choose one way, and say so.
-
-1. **Read it by using it.** Open every state, press everything, resize it. Write down what a picture doesn't show: what scrolls and what stays, what opens from where and how fast, what keys do, what survives closing and reloading, what happens with none, many and very long. That list is the contract.
-2. **Values first.** Move colors (both themes), type, spacing, corners, shadows and motion into the project's own token system before any component, and take nothing over from the library's defaults that the mockup doesn't have. From then on no screen contains a value of its own.
-3. **Behavior from the library, looks from the mockup.** For every piece: does the project have it, does its library have the behavior (keyboard, focus, position, screen reader), or is it ours to build? Restyle at the source, once, so nobody has to override it on a screen, and switch the library's own colors, sizes and shadows off, so that a missing value shows instead of a wrong one. Where the library behaves differently from the list, the list wins.
-4. **Replace what the mockup faked, and keep it as quick.** What was instant in the mockup stays instant: show the result of an action at once, mark it as not confirmed, and if it fails, keep their work right there with a way to try again. Never lock a field while sending, and never take it away under their hands. Give every place its loading, failed, empty and not-allowed state, and decide what happens when someone else changes it. Text goes where the project keeps its text.
-5. **Prove it.** Put the same states of both next to each other, at the same sizes, in both themes, and lay one over the other. Go through the list with real keys and clicks in both. Run `check.cjs` on the real app too. Fix every difference, or name it with its reason: the user decides which ones stay.
 
 ## When the user corrects you
 
