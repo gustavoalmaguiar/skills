@@ -10,7 +10,7 @@ The test for every screen: **the eye rests, and nobody has to guess.** Calm come
 ## Which rules win
 
 1. What the user says in this conversation.
-2. The project's own design rules (`DESIGN.md`, tokens, an existing component library, a project design skill).
+2. The project's own design rules (`DESIGN.md`, tokens, components it has made its own, a project design skill). An approved mockup comes first among these. A library that still has its stock look (such as untouched shadcn) is not a design rule: it's material.
 3. This file. It fills the gaps and never overrides 1 or 2.
 4. The `emil-*` skills, for depth on one topic. Where one disagrees with this file, this file wins. Two known cases: undo instead of asking for confirmation, and 32px targets with a mouse.
 
@@ -219,6 +219,16 @@ Reward                    → up to 1 second, once, and never in the way of the 
 - Curves: menus `cubic-bezier(.19,1,.22,1)`, panels `cubic-bezier(.32,.72,0,1)`. Motion feels smooth, never showy.
 - Move things with `transform` and `opacity`, never size or position. An edge being dragged and the shapes of a chart are the exceptions. A hover may also fade color and shadow.
 - While the theme switches, every transition is off. With `prefers-reduced-motion`, keep the fade and drop the movement.
+
+## From an approved mockup to the real app
+
+The mockup is the reference, for what you see and for how it behaves, also where it differs from the numbers in this file: the user approved it. Its code is not a reference: build the way this project builds things. Where the mockup contradicts itself or has a plain mistake, choose one way, and say so.
+
+1. **Read it by using it.** Open every state, press everything, resize it. Write down what a picture doesn't show: what scrolls and what stays, what opens from where and how fast, what keys do, what survives closing and reloading, what happens with none, many and very long. That list is the contract.
+2. **Values first.** Move colors (both themes), type, spacing, corners, shadows and motion into the project's own token system before any component, and take nothing over from the library's defaults that the mockup doesn't have. From then on no screen contains a value of its own.
+3. **Behavior from the library, looks from the mockup.** For every piece: does the project have it, does its library have the behavior (keyboard, focus, position, screen reader), or is it ours to build? Restyle at the source, once, so nobody has to override it on a screen, and switch the library's own colors, sizes and shadows off, so that a missing value shows instead of a wrong one. Where the library behaves differently from the list, the list wins.
+4. **Replace what the mockup faked, and keep it as quick.** What was instant in the mockup stays instant: show the result of an action at once, mark it as not confirmed, and if it fails, keep their work right there with a way to try again. Never lock a field while sending, and never take it away under their hands. Give every place its loading, failed, empty and not-allowed state, and decide what happens when someone else changes it. Text goes where the project keeps its text.
+5. **Prove it.** Put the same states of both next to each other, at the same sizes, in both themes, and lay one over the other. Go through the list with real keys and clicks in both. Run `check.cjs` on the real app too. Fix every difference, or name it with its reason: the user decides which ones stay.
 
 ## When the user corrects you
 
